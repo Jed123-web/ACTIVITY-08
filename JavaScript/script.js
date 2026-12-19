@@ -1,15 +1,15 @@
 const tracks = [
-  { title: "Baboy",             artist: "Enchi",         src: "../MUSIC/baboy.mp3",             cover: "../Images/enchi.jpg" },
-  { title: "Bisan Pa",          artist: "Wetslippers",   src: "../MUSIC/bisan-pa.mp3",          cover: "../Images/wetslippers.jpg" },
-  { title: "Istambay",          artist: "Enchi",         src: "../MUSIC/istambay.mp3",          cover: "../Images/enchi.jpg" },
+  { title: "Baboy", artist: "Enchi", src: "../MUSIC/baboy.mp3", cover: "../Images/enchi.jpg" },
+  { title: "Bisan Pa", artist: "Wetslippers", src: "../MUSIC/bisan-pa.mp3", cover: "../Images/wetslippers.jpg" },
+  { title: "Istambay", artist: "Enchi", src: "../MUSIC/istambay.mp3", cover: "../Images/enchi.jpg" },
   { title: "Lami ang Ginadili", artist: "NoPetsAllowed", src: "../MUSIC/lami-ang-ginadili.mp3", cover: "../Images/nopetsallowed.jpg" },
-  { title: "Bisag Asa",         artist: "Midnasty",      src: "../MUSIC/bisag-asa.mp3",         cover: "../Images/midnasty.jpg" },
-  { title: "Ilongga",           artist: "Midnasty",      src: "../MUSIC/ilongga.mp3",           cover: "../Images/midnasty.jpg" },
-  { title: "Lame",              artist: "Midnasty",      src: "../MUSIC/lame.mp3",              cover: "../Images/midnasty.jpg" },
-  { title: "Basta Wala Ka",     artist: "NoPetsAllowed", src: "../MUSIC/basta-wala-ka.mp3",     cover: "../Images/nopetsallowed.jpg" },
-  { title: "Bundak sa Letra",   artist: "NoPetsAllowed", src: "../MUSIC/bundak-sa-letra.mp3",   cover: "../Images/nopetsallowed.jpg" },
-  { title: "Palangga",          artist: "Shael",         src: "../MUSIC/palangga.mp3",          cover: "../Images/shael.jpg" },
-  { title: "The Lame Song",     artist: "NoPetsAllowed", src: "../MUSIC/the-lame-song.mp3",     cover: "../Images/nopetsallowed.jpg" }
+  { title: "Bisag Asa", artist: "Midnasty", src: "../MUSIC/bisag-asa.mp3", cover: "../Images/midnasty.jpg" },
+  { title: "Ilongga", artist: "Midnasty", src: "../MUSIC/ilongga.mp3", cover: "../Images/midnasty.jpg" },
+  { title: "Lame", artist: "Midnasty", src: "../MUSIC/lame.mp3", cover: "../Images/midnasty.jpg" },
+  { title: "Basta Wala Ka", artist: "NoPetsAllowed", src: "../MUSIC/basta-wala-ka.mp3", cover: "../Images/nopetsallowed.jpg" },
+  { title: "Bundak sa Letra", artist: "NoPetsAllowed", src: "../MUSIC/bundak-sa-letra.mp3", cover: "../Images/nopetsallowed.jpg" },
+  { title: "Palangga", artist: "Shael", src: "../MUSIC/palangga.mp3", cover: "../Images/shael.jpg" },
+  { title: "The Lame Song", artist: "NoPetsAllowed", src: "../MUSIC/the-lame-song.mp3", cover: "../Images/nopetsallowed.jpg" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -35,12 +35,12 @@ function loadTrack(i, autoplay) {
   $("total").textContent = fmt(durations[t.src]);
   setProgress(0);
   renderQueue();
-  if (autoplay) audio.play().catch(() => {});
+  if (autoplay) audio.play().catch(() => { });
 }
 
 function setPlaying(on) {
-  $("iconPlay").hidden = on;
-  $("iconPause").hidden = !on;
+  $("iconPlay").toggleAttribute("hidden", on);
+  $("iconPause").toggleAttribute("hidden", !on);
   $("play").setAttribute("aria-label", on ? "Pause" : "Play");
 }
 
@@ -89,7 +89,7 @@ tracks.forEach(t => {
 });
 
 // controls
-$("play").addEventListener("click", () => audio.paused ? audio.play().catch(() => {}) : audio.pause());
+$("play").addEventListener("click", () => audio.paused ? audio.play().catch(() => { }) : audio.pause());
 $("next").addEventListener("click", () => loadTrack(nextIndex(1), !audio.paused));
 $("prev").addEventListener("click", () => {
   if (audio.currentTime > 3) audio.currentTime = 0;
